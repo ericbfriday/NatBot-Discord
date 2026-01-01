@@ -19,7 +19,7 @@
   "homepage": "https://github.com/ericbfriday/NatBot-Discord#readme",
   "dependencies": {
     "discord.io": "^2.5.3",
-    "express": "^4.16.2",
+    "express": "^4.22.0",
     "winston": "^2.4.0"
   }
 }
