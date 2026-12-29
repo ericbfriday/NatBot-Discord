@@ -2,6 +2,7 @@ var Discord = require('discord.io');
 var logger = require('winston');
 var auth = require('./auth.json');
 var express = require('express');
+var WebSocket = require('ws');
 var app = express();
 var port = 40493;
 
@@ -12,6 +13,17 @@ logger.add(logger.transports.Console, {
 });
 
 logger.level = 'debug';
+
+// discord.io 2.5.3 expects the ws 1.x message event, whose second argument says
+// whether the data is binary (compressed). Newer ws dropped it, so add it back.
+var emit = WebSocket.prototype.emit;
+WebSocket.prototype.emit = function (event, data) {
+    if (event === 'message') {
+        return emit.call(this, event, data, { binary: typeof data !== 'string' });
+    }
+    return emit.apply(this, arguments);
+};
+
 // Initialize Discord Bot
 var bot = new Discord.Client({
    token: auth.token,
